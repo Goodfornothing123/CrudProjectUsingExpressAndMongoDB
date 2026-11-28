@@ -3,13 +3,14 @@ const app=express()
 const Student=require("./models/students-model")
 
 const mongoose=require("mongoose")
-mongoose.connect("mongodb://127.0.0.1:27017/StudentsDatabase")
+const dbURI = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/StudentsDatabase"
+mongoose.connect(dbURI)
 .then(()=>{
     console.log("Connected to MongoDb")
 
 })
 .catch((error)=>{
-     console.log("Error Connecting to MongoDb")
+     console.log("Error Connecting to MongoDb",error)
 
 })
 app.set('view engine','ejs')
@@ -18,8 +19,10 @@ app.set('view engine','ejs')
 app.use(express.urlencoded({extended:true}))
 
 
-app.listen(3000,()=>{
-    console.log("Server is running on port number: 3000");
+const PORT = process.env.PORT || 3000
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port number: ${PORT}`);
     
 })
 app.get('/',async(req,res)=>{
